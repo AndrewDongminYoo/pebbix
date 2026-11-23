@@ -3,7 +3,8 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
+      day: thursday
       timezone: Asia/Seoul
     groups:
       # Every version update, majors included, in one PR; CI runs the actions it bumps.
@@ -13,12 +14,12 @@ updates:
         applies-to: security-updates
         patterns:
           - "*"
-    open-pull-requests-limit: 1
+    open-pull-requests-limit: 3
   - package-ecosystem: pub
     directory: /
     schedule:
       interval: weekly
-      day: monday
+      day: tuesday
       timezone: Asia/Seoul
     ignore:
       # Runtime majors without a security fix stay off (decided 2026-10-24); firebase_crashlytics 6.0.0 and firebase_core 5.0.0 came as #127.
@@ -36,25 +37,51 @@ updates:
         applies-to: security-updates
         patterns:
           - "*"
-    # Version updates are off for this private repository (decided 2026-10-25); security updates still open.
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 2
   - package-ecosystem: gradle
     directory: /android
     schedule:
       interval: weekly
-      day: monday
+      day: tuesday
       timezone: Asia/Seoul
-    # Version updates are off for this private repository (decided 2026-10-25); security updates still open.
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 2
     ignore:
-      # Runtime majors without a security fix stay off (decided 2026-10-24); com.android.application 9.4.1 came as #132.
+      # The Android Gradle Plugin follows the Flutter toolchain, not Dependabot.
       # update-types limits this to version updates; security updates still open.
       - dependency-name: com.android.application
         update-types:
+          - version-update:semver-patch
+          - version-update:semver-minor
           - version-update:semver-major
-      # Gradle wrapper upgrades follow the Flutter/AGP (or React Native) toolchain, not Dependabot.
-      # update-types limits this to version updates; security updates still open.
+      - dependency-name: com.android.library
+        update-types:
+          - version-update:semver-patch
+          - version-update:semver-minor
+          - version-update:semver-major
+      # The Kotlin Gradle plugin and its stdlib must match the framework's bundled Kotlin.
+      - dependency-name: org.jetbrains.kotlin.android
+        update-types:
+          - version-update:semver-patch
+          - version-update:semver-minor
+          - version-update:semver-major
+      - dependency-name: org.jetbrains.kotlin:kotlin-stdlib
+        update-types:
+          - version-update:semver-patch
+          - version-update:semver-minor
+          - version-update:semver-major
+      # Gradle wrapper upgrades follow the Flutter/AGP toolchain, not Dependabot.
       - dependency-name: gradle-wrapper
+        update-types:
+          - version-update:semver-patch
+          - version-update:semver-minor
+          - version-update:semver-major
+      # The same two plugins, declared as classpath coordinates.
+      - dependency-name: com.android.tools.build:gradle
+        update-types:
+          - version-update:semver-patch
+          - version-update:semver-minor
+          - version-update:semver-major
+      - dependency-name: org.jetbrains.kotlin:kotlin-gradle-plugin
         update-types:
           - version-update:semver-patch
           - version-update:semver-minor
