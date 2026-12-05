@@ -40,7 +40,7 @@ void main() {
           images = _MockImages();
           when(
             () => images.loadAll(imagePaths),
-          ).thenAnswer((invocation) => Future.value(<Image>[]));
+          ).thenAnswer((invocation) => Future.syncValue(<Image>[]));
 
           audio = _MockAudioCache();
           when(() => audio.loadAll(audioPaths)).thenAnswer(

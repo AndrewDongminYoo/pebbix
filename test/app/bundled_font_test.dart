@@ -38,7 +38,7 @@ void main() {
       final bytes = File('assets/fonts/PretendardVariable.ttf').readAsBytesSync();
       covered = supportedCodePoints(bytes);
       // Load before testWidgets attaches its pre-test text render tree.
-      final loader = FontLoader('Pretendard')..addFont(Future.value(bytes.buffer.asByteData()));
+      final loader = FontLoader('Pretendard')..addFont(Future.syncValue(bytes.buffer.asByteData()));
       await loader.load();
     });
 

@@ -24,7 +24,7 @@ Future<AnalyticsSink> createProductionTelemetry({
 }) {
   final isSupported = supportedPlatform ?? _supportsFirebase;
   if (!isSupported) {
-    return Future<AnalyticsSink>.value(const AnalyticsSink());
+    return Future<AnalyticsSink>.syncValue(const AnalyticsSink());
   }
 
   return startFirebaseTelemetry(
